@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty Login</title>
+  <link rel="shortcut icon" href="assets/Images/favicon.png" type="image/x-icon" />
+  <link rel="stylesheet" href="assets/marks.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <div class="header-top" id="text">
+      <div class="title">
+        <p>CONTINUOUS ASSESSMENT MARKS</p>
+      </div>
+    </div>
+    <div class="logo-year">
+      <div class="logo">
+        <img src="assets/Images/makaut-logo.png" alt="Makaut Logo" height="65px" />
+      </div>
+      <div class="year">2022-23</div>
+    </div>
+  </header>
+  <div class="welcome">Welcome</div>
+  <div class="container">
+    <div class="sidebar">
+      <div class="menu">
+        <div class="dashboard">
+          <i class="fa-sharp fa-solid fa-house-chimney fa-sm" style="color: #000000"></i>
+          <p><a href="http://localhost:4501">DASHBOARD</a></p>
+        </div>
+        <div class="show-marks">
+          <i class="fa-solid fa-key fa-sm" style="color: #000000"></i>
+          <p><a href="http://localhost:7500">SHOW MARKS</a></p>
+        </div>
+        <div class="logout">
+          <i class="fa-solid fa-right-from-bracket" style="color: #000000;"></i>
+          <p><a href="http://127.0.0.1:5500/index.html">LOGOUT</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="mainContent">
+      <form action="/" method="POST">
+        <div class="values">
+          <label for="college">College Id:</label>
+          <input type="text" id="college" name="collegeid" placeholder="Enter Your ID" />
+        </div>
+        <div class="values">
+          <label for="facultyid">Faculty Id:</label>
+          <input type="text" id="facId" name="facultyid" placeholder="Enter Your ID" />
+        </div>
+        <div class="values">
+          <label for="semester">Select Semester:</label>
+          <select name="semester" id="semester">
+            <option value="none">--Choose any semester--</option>
+          </select>
+        </div>
+        <div class="values">
+          <label for="subjectId">Subject:</label>
+          <select name="subjectId" id="subject">
+            <option value="none">--Choose any subject--</option>
+          </select>
+        </div>
+        <div class="values">
+          <label for="examId">Exam Id:</label>
+          <select name="examId" id="exam">
+            <option value="none">--Choose any Exam Id--</option>
+            <option value="IE1">IE1</option>
+            <option value="IE2">IE2</option>
+          </select>
+        </div>
+        <div class="values">
+          <fieldset>
+            <legend>Student Marks:</legend>
+            <table id="studentMarksTable">
+              <thead>
+                <tr>
+                  <th>Student ID (Name)</th>
+                  <th>Marks</th>
+                </tr>
+              </thead>
+              <tbody>
+               
+              </tbody>
+            </table>
+          </fieldset>
+        </div>
+        <div class="values">
+          <input type="submit" class="btn" value="SUBMIT" />
+        </div>
+      </form>
+    </div>
+  </div>
+  <footer>
+    <p>
+      Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology. All Rights Reserved.
+    </p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const facultyIdFromCookie = document.cookie.split('; ').find(row => row.startsWith('facultyId=')).split('=')[1];
+      const facultyIdInput = document.getElementById("facId");
+      const collegeIdInput = document.getElementById("college");
+      const subjectDropdown = document.getElementById("subject");
+      const studentMarksTable = document.getElementById("studentMarksTable");
+      const semesterDropdown = document.getElementById("semester");
+      const examDropdown = document.getElementById("exam");
+
+      function updateSemesterDropdown() {
+        semesterDropdown.innerHTML = "<option value='none'>--Choose any semester--</option>";
+        const currentMonth = new Date().getMonth() + 1;
+        const isOddSemester = currentMonth < 7;
+        for (let i = isOddSemester ? 2 : 1; i <= 8; i += 2) {
+          const option = document.createElement("option");
+          option.value = i;
+          option.textContent = `Semester ${i}`;
+          semesterDropdown.appendChild(option);
+        }
+      }
+
+      function fetchSubjectsBySemester(selectedSemester) {
+        fetch(`/getSubjects/${facultyIdFromCookie}/${selectedSemester}`)
+          .then(response => response.json())
+          .then(data => {
+            const subjects = data.subjects;
+            if (subjects && subjects.length > 0) {
+              subjectDropdown.innerHTML = `<option value="none">--Choose any subject--</option>` +
+                subjects.map(subject => `<option value="${subject.id}">${subject.id} (${subject.name})</option>`).join("");
+            } else {
+              subjectDropdown.innerHTML = `<option value="none">No subjects found</option>`;
+            }
+          })
+          .catch(error => console.error("Error fetching subject IDs and names:", error));
+      }
+
+      function fetchStudentIdsAndNamesAndPopulateTable(collegeId, facultyId, selectedSemester) {
+        fetch(`/getStudents/${collegeId}/${facultyId}/${selectedSemester}`)
+          .then(response => response.json())
+          .then(data => {
+            const studentsData = data.studentsData;
+            if (studentsData && studentsData.length > 0) {
+              studentMarksTable.innerHTML = `<thead>
+                                              <tr>
+                                                <th>Student ID (Name)</th>
+                                                <th>Marks</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>` +
+                studentsData.map(student => `<tr>
+                                                <td>${student.id} (${student.name})</td>
+                                                <td><input type="number" name="marks_${student.id}" placeholder="Enter Marks" /></td>
+                                              </tr>`).join("") +
+                `</tbody>`;
+            } else {
+              studentMarksTable.innerHTML = `<thead>
+                                              <tr>
+                                                <th>Student ID (Name)</th>
+                                                <th>Marks</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                              <tr>
+                                                <td colspan="2">No students found</td>
+                                              </tr>
+                                            </tbody>`;
+            }
+          })
+          .catch(error => console.error("Error fetching student IDs and names:", error));
+      }
+      function checkSubmissionPeriod() {
+    fetch("/submissionPeriod")
+      .then(response => response.json())
+      .then(data => {
+        const { isSubmissionPeriod, errorMessage } = data;
+        if (!isSubmissionPeriod) {
+          const errorPara = document.createElement("p");
+          errorPara.textContent = errorMessage;
+          submitBtnContainer.appendChild(errorPara);
+        }
+      })
+      .catch(error => console.error("Error fetching submission period:", error));
+  }
+
+      document.addEventListener("DOMContentLoaded", updateSemesterDropdown);
+
+      if (facultyIdFromCookie) {
+        facultyIdInput.value = facultyIdFromCookie;
+        facultyIdInput.setAttribute('readonly', 'true');
+
+        fetch(`/getCollegeId/${facultyIdFromCookie}`)
+          .then(response => response.json())
+          .then(data => {
+            const collegeId = data.collegeId;
+            if (collegeId) {
+              collegeIdInput.value = collegeId;
+              collegeIdInput.setAttribute('readonly', 'true');
+
+              updateSemesterDropdown();
+            }
+          })
+          .catch(error => console.error("Error fetching college ID:", error));
+      }
+
+      document.getElementById("facId").addEventListener("change", function () {
+        updateSemesterDropdown();
+        const selectedSemester = semesterDropdown.value;
+        fetchStudentIdsAndNamesAndPopulateTable(collegeIdInput.value, facultyIdInput.value, selectedSemester);
+      });
+
+      semesterDropdown.addEventListener("change", function () {
+        const selectedSemester = semesterDropdown.value;
+        fetchSubjectsBySemester(selectedSemester);
+        fetchStudentIdsAndNamesAndPopulateTable(collegeIdInput.value, facultyIdInput.value, selectedSemester); // Fetch student IDs and names when semester changes
+      });
+    });
+  </script>
+</body>
+</html>

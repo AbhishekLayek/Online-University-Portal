@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tagging Faculty Subject</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Public Sans", sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        header {
+            height: 140px;
+            background-color: #fff;
+            color: #fff;
+            position: sticky;
+            top: 0px;
+            z-index: 1;
+            box-shadow: -7px -7px 10px rgba(0, 0, 0, 0.1), 7px 7px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            height: 55px;
+            background: linear-gradient(to right, #408ec6, #1e2761, #7a2048);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0px 60px;
+            font-size: 15px;
+        }
+
+        .logo-year {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 60px;
+        }
+
+        .year {
+            background-color: rgb(255, 215, 0);
+            width: 200px;
+            height: 75px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .container {
+            min-height: calc(100vh - 140px - 50px);
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            box-sizing: border-box;
+            margin-top: 2px;
+        }
+
+        .welcome {
+            background-color: rgb(15, 147, 196);
+            color: #fff;
+            width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            right: 0;
+            padding: 8px 0px;
+            position: fixed;
+            border-radius: 3px;
+        }
+
+        .sidebar {
+            width: 20%;
+            height: 570px;
+            background: linear-gradient(to bottom, #1e2761, #408ec6);
+            border: 2px solid rgb(174, 174, 174);
+            box-shadow: -7px -7px 10px rgba(0, 0, 0, 0.1), 7px 7px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            font-size: 11px;
+        }
+
+        .menu p {
+            margin-left: 5px;
+        }
+
+        .dashboard,
+        .logout {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            color: black;
+            margin: 5px;
+            padding: 8px;
+            border: black;
+            border-radius: 5px;
+            padding: 10px;
+        }
+
+        .logout p a,
+        .dashboard p a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .dashboard:hover {
+            background-color: gold;
+        }
+
+        .logout:hover {
+            background-color: rgb(219, 80, 80);
+        }
+
+        .content {
+            width: 80%;
+            height: 520px;
+            margin: 0px 20px;
+            padding: 20px 10px 0px 10px;
+            background-color: #fff;
+            box-sizing: border-box;
+            overflow: scroll;
+            scrollbar-width: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .content table {
+            border-collapse: collapse;
+            width: 95%;
+            margin: 30px auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: linear-gradient(to bottom, #3498db, #2980b9);
+        }
+
+        th,
+        td {
+            padding: 6px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            color: white;
+        }
+
+        th {
+            background-color: #34495e;
+            color: #ecf0f1;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        tbody td a {
+            text-decoration: none;
+            color: #000
+        }
+
+        caption {
+            font-size: 50px;
+            padding-bottom: 10px;
+        }
+
+        footer {
+            height: 50px;
+            background-color: rgb(39, 38, 38);
+            color: #fff;
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-top" id="text">
+            <div class="title">
+                <p>TAG FACULTY SUBJECT</p>
+            </div>
+        </div>
+        <div class="logo-year">
+            <div class="logo"><img src="assets/Images/makaut-logo.png" alt="Makaut Logo" height="65px"></div>
+            <div class="year">2022-23</div>
+        </div>
+    </header>
+    <main>
+        <div class="welcome">Welcome</div>
+        <div class="container">
+            <div class="sidebar">
+                <div class="menu">
+                    <div class="dashboard">
+                        <i class="fa-sharp fa-solid fa-house-chimney fa-sm" style="color: #000000;"></i>
+                        <p><a href="http://localhost:4112/?collegeId=${collegeId}">DASHBOARD</a></p>
+                    </div>
+                    <div class="logout">
+                        <i class="fa-solid fa-right-from-bracket" style="color: #000000;"></i>
+                        <p><a href="http://127.0.0.1:5500/index.html">LOGOUT</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <h2>TAGGING FACULTY SUBJECT</h2>
+
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Department ID</th>
+                            <th>Subject ID</th>
+                            <th>Subject Name</th>
+                            <th>Semester</th>
+                            <th>Faculty ID</th>
+                        </tr>
+                    </thead>
+                    <tbody id="facultyData"></tbody>
+                </table>
+
+                <button id="submitBtn">Submit All</button>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology. All Rights Reserved.</p>
+    </footer>
+    <div id="message"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Fetch collegeId from cookies
+            const collegeIdFromCookie = document.cookie.split('; ').find(row => row.startsWith('collegeId=')).split('=')[1];
+
+            // Fetch all subjects with department IDs
+            fetch(`http://localhost:3101/subjects`)
+                .then(response => response.json())
+                .then(subjectsData => {
+                    fetchFacultyData(collegeIdFromCookie, subjectsData);
+                })
+                .catch(error => console.error('Error fetching subjects data:', error));
+        });
+
+        async function fetchFacultyData(collegeId, subjectsData) {
+            const facultyDataElement = document.getElementById('facultyData');
+
+            // Sort subjectsData by Department ID and Semester
+            subjectsData.sort((a, b) => {
+                if (a.Department_Id !== b.Department_Id) {
+                    return parseInt(a.Department_Id) - parseInt(b.Department_Id);
+                } else {
+                    return parseInt(a.Semester) - parseInt(b.Semester);
+                }
+            });
+
+            // Loop through subjectsData and populate the table
+            for (const subject of subjectsData) {
+                const row = document.createElement('tr');
+
+                const departmentIdCell = document.createElement('td');
+                departmentIdCell.textContent = subject.Department_Id;
+                row.appendChild(departmentIdCell);
+
+                const subjectIdCell = document.createElement('td');
+                subjectIdCell.textContent = subject.Subject_Id;
+                row.appendChild(subjectIdCell);
+
+                const subjectNameCell = document.createElement('td');
+                subjectNameCell.textContent = subject.Subject_Name;
+                row.appendChild(subjectNameCell);
+
+                const semesterCell = document.createElement('td');
+                semesterCell.textContent = subject.Semester;
+                row.appendChild(semesterCell);
+
+                const facultyIdCell = document.createElement('td');
+                const facultyDropdown = createFacultyDropdown(subject.Department_Id, collegeId, subject.Subject_Id, subject.Subject_Name);
+                facultyIdCell.appendChild(facultyDropdown);
+                row.appendChild(facultyIdCell);
+
+                facultyDataElement.appendChild(row);
+            }
+        }
+
+        function createFacultyDropdown(departmentId, collegeId, subjectId, subjectName) {
+            const dropdown = document.createElement('select');
+            dropdown.name = `faculty_${departmentId}`; // Set a unique name for each dropdown
+            // Fetch faculty data based on departmentId and collegeId
+            fetch(`http://localhost:3101/faculty/${departmentId}/${collegeId}`)
+                .then(response => response.json())
+                .then(data => {
+                    data.forEach(faculty => {
+                        const option = document.createElement('option');
+                        option.value = faculty.Faculty_Id;
+                        option.textContent = `${faculty.Faculty_Name} (${faculty.Faculty_Id})`;
+                        dropdown.appendChild(option);
+                    });
+                })
+                .catch(error => console.error('Error fetching faculty data:', error));
+            return dropdown;
+        }
+
+        document.getElementById('submitBtn').addEventListener('click', function () {
+            // Loop through each row and submit the data
+            const rows = document.querySelectorAll('#facultyData tr');
+            rows.forEach(row => {
+                const departmentId = row.querySelector('td:nth-child(1)').textContent;
+                const subjectId = row.querySelector('td:nth-child(2)').textContent;
+                const facultyId = row.querySelector(`select[name="faculty_${departmentId}"]`).value;
+                submitForm(facultyId, departmentId, subjectId);
+            });
+        });
+
+        function submitForm(facultyId, departmentId, subjectId) {
+            fetch('http://localhost:3101/saveFacultySubject', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ facultyId, departmentId, subjectId }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Form submission response:', data);
+                    // Display success or error message
+                    if (data.success) {
+                        document.getElementById('message').textContent = data.message;
+                    } else {
+                        document.getElementById('message').textContent = 'Error: ' + data.error;
+                    }
+                    // Optionally, you can update the table after successful form submission
+                    // fetchFacultyData();
+                })
+                .catch(error => console.error('Error submitting form:', error));
+        }
+    </script>
+</body>
+
+</html>

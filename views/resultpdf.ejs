@@ -1,0 +1,133 @@
+
+
+
+<html>
+  <head>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+      }
+      pre{
+        font-family: "Arial", sans-serif;
+        font-size: 18px;
+      }
+      header {
+        margin: 10px;
+      }
+
+      .logo img {
+        height: 65px;
+        width: 80px;
+        margin-left: 450px;
+      }
+
+      .heading {
+        width: 80%;
+        margin-left: 120px;
+      }
+
+      .heading h2 {
+        font-size: 20px;
+      }
+
+      hr {
+        width: 85%;
+        margin-left: 75px;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 95%;
+        margin: 30px auto;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 8px;
+      }
+
+      tr:nth-child(even) {
+        background-color: #e8e6e6;
+      }
+
+      th {
+        background-color: #04aa6d;
+        color: white;
+      }
+
+      caption {
+        font-size: 30px;
+        padding-bottom: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/thumb/3/37/Maulana_Abul_Kalam_Azad_University_of_Technology_Logo.svg/1200px-Maulana_Abul_Kalam_Azad_University_of_Technology_Logo.svg.png"
+          alt=""
+        />
+      </div>
+      <div class="heading">
+        <h2>MAULANA ABUL KALAM AZAD UNIVERSITY OF TECHNOLOGY, WEST BENGAL</h2>
+        <pre>
+          (FORMERLY KNOWN AS WEST BENGAL UNIVERSITY OF TECHNOLOGY)
+                                  Main Campus : Haringhata, Nadia, Pin-741249
+               Kolkata Campus : BF-142, Sector-I, Saltlake City, Kolkata-700064,(INDIA) 
+        </pre>
+        
+      </div>
+    </header>
+<body>
+    <h1>Student Marks Report</h1>
+
+    <h2>Student Information</h2>
+    <div>
+        <p><strong>Student ID:</strong> <%= resultData.Student_Id %></p>
+        <p><strong>Student Name:</strong> <%= resultData.Student_Name %></p>
+        <p><strong>College ID:</strong> <%= resultData.College_Id %></p>
+        <p><strong>College Name:</strong> <%= resultData.College_Name %></p>
+        <p><strong>Department ID:</strong> <%= resultData.Department_Id %></p>
+        <p><strong>Department Name:</strong> <%= resultData.Department_Name %></p>
+        <p><strong>Total Exam Marks:</strong> <%= resultData.Total_Exam_Marks %></p>
+        <p><strong>Total Marks Obtained:</strong> <%= resultData.Total_Marks_Obtained %></p>
+        <p><strong>Percentage:</strong> <%= resultData.Percentage %></p>
+        <p><strong>Grade:</strong> <%= resultData.Grade %></p>
+    </div>
+
+    <h2>Subject Marks</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Subject ID</th>
+                <th>Subject Name</th>
+                <th>Total Marks</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% marks.forEach(function(mark) { %>
+                <tr>
+                    <td><%= mark.Subject_Id %></td>
+                    <td><%= mark.Subject_Name %></td>
+                    <td><%= mark.Total_Marks %></td>
+                    <td><%= calculateGrade(mark.Total_Marks) %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Form Verification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Public Sans", sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        header {
+            height: 140px;
+            background-color: #fff;
+            color: #fff;
+            position: sticky;
+            top: 0px;
+            z-index: 1;
+            box-shadow: -7px -7px 10px rgba(0, 0, 0, 0.1), 7px 7px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            height: 55px;
+            background: linear-gradient(to right, #408ec6, #1e2761, #7a2048);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0px 60px;
+            font-size: 15px;
+        }
+
+        .logo-year {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 60px;
+        }
+
+        .year {
+            background-color: rgb(255, 215, 0);
+            width: 200px;
+            height: 75px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .container {
+            min-height: calc(100vh - 140px - 50px);
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            box-sizing: border-box;
+            margin-top: 2px;
+        }
+
+        .welcome {
+            background-color: rgb(15, 147, 196);
+            color: #fff;
+            width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            right: 0;
+            padding: 8px 0px;
+            position: fixed;
+            border-radius: 3px;
+        }
+
+        .sidebar {
+            width: 20%;
+            height: 570px;
+            background: linear-gradient(to bottom, #1e2761, #408ec6);
+            border: 2px solid rgb(174, 174, 174);
+            box-shadow: -7px -7px 10px rgba(0, 0, 0, 0.1), 7px 7px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            font-size: 11px;
+        }
+
+        .menu p {
+            margin-left: 5px;
+        }
+
+        .dashboard,
+        .logout {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            color: black;
+            margin: 5px;
+            padding: 8px;
+            border: black;
+            border-radius: 5px;
+            padding: 10px;
+        }
+
+        .logout p a,
+        .dashboard p a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .dashboard:hover {
+            background-color: gold;
+        }
+
+        .logout:hover {
+            background-color: rgb(219, 80, 80);
+        }
+
+        .content {
+            width: 80%;
+            height: 520px;
+            margin: 0px 20px;
+            padding: 20px 10px 0px 10px;
+            background-color: #fff;
+            box-sizing: border-box;
+            overflow: scroll;
+            scrollbar-width: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .content table {
+            border-collapse: collapse;
+            width: 95%;
+            margin: 30px auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: linear-gradient(to bottom, #3498db, #2980b9);
+        }
+
+        th,
+        td {
+            padding: 6px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            color: white;
+        }
+
+        th {
+            background-color: #34495e;
+            color: #ecf0f1;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        tbody td a {
+            text-decoration: none;
+            color: #000
+        }
+
+        caption {
+            font-size: 50px;
+            padding-bottom: 10px;
+        }
+
+        footer {
+            height: 50px;
+            background-color: rgb(39, 38, 38);
+            color: #fff;
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#verifyAllCheckbox').click(function () {
+                $('.paymentCheckbox').prop('checked', this.checked);
+                $('#submitBtn').prop('disabled', !this.checked); // Enable submit button if 'Verify All' is checked
+            });
+
+            // Disable submit button by default
+            $('#submitBtn').prop('disabled', true);
+
+            // Enable submit button if any checkbox is checked initially
+            $('.paymentCheckbox').change(function () {
+                if ($('.paymentCheckbox:checked').length > 0 || $('#verifyAllCheckbox').prop('checked')) {
+                    $('#submitBtn').prop('disabled', false);
+                } else {
+                    $('#submitBtn').prop('disabled', true);
+                }
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <header>
+        <div class="header-top" id="text">
+            <div class="title">
+                <p>EXAM FORM VERIFICATION</p>
+            </div>
+        </div>
+        <div class="logo-year">
+            <div class="logo"><img src="assets/Images/makaut-logo.png" alt="Makaut Logo" height="65px"></div>
+            <div class="year">2022-23</div>
+        </div>
+    </header>
+    <main>
+        <div class="welcome">Welcome</div>
+        <div class="container">
+            <div class="sidebar">
+                <div class="menu">
+                    <div class="dashboard">
+                        <i class="fa-sharp fa-solid fa-house-chimney fa-sm" style="color: #000000;"></i>
+                        <p><a href="http://localhost:4112/?collegeId=${collegeId}">DASHBOARD</a></p>
+                    </div>
+                    <div class="logout">
+                        <i class="fa-solid fa-right-from-bracket" style="color: #000000;"></i>
+                        <p><a href="http://127.0.0.1:5500/index.html">LOGOUT</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <h2>Exam Form Verification</h2>
+                <form action="/submit" method="post">
+                    <table id="examFormTable" border="1">
+                        <thead>
+                            <tr>
+                                <th>Exam Id</th>
+                                <th>Student Id</th>
+                                <th>College Id</th>
+                                <th>Department Id</th>
+                                <th>Semester</th>
+                                <th>Subject 1</th>
+                                <th>Subject 2</th>
+                                <th>Subject 3</th>
+                                <th>Subject 4</th>
+                                <th>Subject 5</th>
+                                <th>Subject 6</th>
+                                <th>Payment Verification</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% examForms.forEach(examForm=> { %>
+                                <tr>
+                                    <td>
+                                        <%= examForm.Exam_Id %>
+                                    </td>
+                                    <td>
+                                        <%= examForm.Student_Id %>
+                                    </td>
+                                    <td>
+                                        <%= examForm.College_Id %>
+                                    </td>
+                                    <td>
+                                        <%= examForm.Department_Id %>
+                                    </td>
+                                    <td>
+                                        <%= examForm.Semester %>
+                                    </td>
+                                    <td>
+                                        <%= examForm.Subject1 %>
+                                    </td>
+                                    <td>
+                                        <%= examForm.Subject2 %>
+                                    </td>
+                                    <td>
+                                        <%= examForm.Subject3 %>
+                                    </td>
+                                    <td>
+                                        <%= examForm.Subject4 %>
+                                    </td>
+                                    <td>
+                                        <%= examForm.Subject5 %>
+                                    </td>
+                                    <td>
+                                        <%= examForm.Subject6 %>
+                                    </td>
+                                    <td><input type="checkbox" class="paymentCheckbox" name="payment"
+                                            value="<%= examForm.Exam_Id %>"></td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                    <br>
+                    <label for="verifyAllCheckbox">Verify All</label>
+                    <input id="verifyAllCheckbox" type="checkbox">
+                    <button id="submitBtn" type="submit" disabled>Submit</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology. All Rights Reserved.</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Login</title>
+    <link
+      rel="shortcut icon"
+      href="assets/Images/favicon.png"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="assets/student.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="header-top" id="text">
+        <div class="title">
+          <p>STUDENT LOGIN <span>(USER ID:<%= studentId %>)</span></p>
+        </div>
+      </div>
+      <div class="logo-year">
+        <div class="logo">
+          <img
+            src="assets/Images/makaut-logo.png"
+            alt="Makaut Logo"
+            height="65px"
+          />
+        </div>
+        <div class="year">2022-23</div>
+      </div>
+    </header>
+    <main>
+      <div class="welcome">Welcome <%= studentName %></div>
+      <div class="container">
+        <div class="sidebar">
+          <div class="menu">
+            <div class="dashboard">
+              <i
+                class="fa-sharp fa-solid fa-house-chimney fa-sm"
+                style="color: #000000"
+              ></i>
+              <p><a href="http://localhost:4002">DASHBOARD</a></p>
+            </div>
+            <div class="change-password">
+              <i class="fa-solid fa-key fa-sm" style="color: #000000"></i>
+              <!-- Link opens a new page for changing password -->
+              <p>
+                <a href="http://localhost:3025/change-password/<%= studentId %>">CHANGE PASSWORD</a>
+
+              </p>
+            </div>
+            <div class="logout">
+              <i
+                class="fa-solid fa-right-from-bracket"
+                style="color: #000000"
+              ></i>
+              <p><a href="http://127.0.0.1:5500/index.html">LOGOUT</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="options">
+          <div class="option">
+            <a href="http://localhost:1019"><img src="assets/Images/icon.png" alt="Icon" height="75px" /></a>
+            <p>Regular Enrollment Form</p>
+
+          </div>
+          <div class="option">
+            <a href="/marks?userid=<%= studentId %>"
+              ><img src="assets/Images/icon.png" alt="Icon" height="75px"
+            /></a>
+            <p>IE Marks</p>
+          </div>
+          <div class="option">
+             <a href="http://localhost:1847/finalmarks
+
+
+              "
+              ><img src="assets/Images/icon.png" alt="Icon" height="75px"
+            /></a>
+            <p>Final Marks</p>
+          </div>
+          <div class="option">
+            <a href="http://localhost:1057"><img src="assets/Images/icon.png" alt="Icon" height="75px" /></a>
+            <p>Exam Form</a></p>
+          </div>
+          
+          <div class="option">
+            <a href="http://localhost:1224/result"><img src="assets/Images/icon.png" alt="Icon" height="75px" /></a>
+            <p>Result</p>
+
+          </div>
+          <div class="option">
+            <a href="http://localhost:6900"
+              ><img src="assets/Images/icon.png" alt="Icon" height="75px"
+            /></a>
+            <p>Mobile/Email Update</p>
+          </div>
+          <div class="option">
+            <a href="http://localhost:3003"
+              ><img src="assets/Images/icon.png" alt="Icon" height="75px"
+            /></a>
+            <p>Student Basic Details</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p>
+        Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology.
+        All Rights Reserved.
+      </p>
+    </footer>
+  </body>
+</html>

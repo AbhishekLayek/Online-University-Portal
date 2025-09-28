@@ -1,0 +1,393 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Report</title>
+</head>
+<body>
+    <h1>Student Performance Report</h1>
+    <table id="studentData" border="1">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>College ID</th>
+                <th>College Name</th>
+                <th>Department ID</th>
+                <th>Department Name</th>
+                <th>Total Exam Marks</th>
+                <th>Total Marks Obtained</th>
+                <th>Percentage</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% students.forEach(student => { %>
+                <tr>
+                    <td><%= student.Student_Id %></td>
+                    <td><%= student.Student_Name %></td>
+                    <td><%= student.College_Id %></td>
+                    <td><%= student.College_Name %></td>
+                    <td><%= student.Department_Id %></td>
+                    <td><%= student.Department_Name %></td>
+                    <td><%= student.Total_Exam_Marks %></td>
+                    <td><%= student.Total_Marks_Obtained %></td>
+                    <td><%= student.Percentage %></td>
+                    <td><%= student.Grade %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+    <button id="submitButton">Submit</button>
+
+    <script>
+        document.getElementById('submitButton').addEventListener('click', () => {
+            const students = [];
+            document.querySelectorAll('#studentData tbody tr').forEach(row => {
+                const student = {
+                    Student_Id: row.cells[0].textContent,
+                    Student_Name: row.cells[1].textContent,
+                    College_Id: row.cells[2].textContent,
+                    College_Name: row.cells[3].textContent,
+                    Department_Id: row.cells[4].textContent,
+                    Department_Name: row.cells[5].textContent,
+                    Total_Exam_Marks: row.cells[6].textContent,
+                    Total_Marks_Obtained: row.cells[7].textContent,
+                    Percentage: row.cells[8].textContent,
+                    Grade: row.cells[9].textContent
+                };
+                students.push(student);
+            });
+
+            fetch('/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ students: students })
+            })
+            .then(response => response.text())
+            .then(data => {
+                console.log(data);
+                alert(data);
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDENT PERFORMANCE REPORT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Public Sans", sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        header {
+            height: 140px;
+            background-color: #fff;
+            color: #fff;
+            position: sticky;
+            top: 0px;
+            z-index: 1;
+            box-shadow: -7px -7px 10px rgba(0, 0, 0, 0.1), 7px 7px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            height: 55px;
+            background: linear-gradient(to right, #408ec6, #1e2761, #7a2048);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0px 60px;
+            font-size: 15px;
+        }
+
+        .logo-year {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 60px;
+        }
+
+        .year {
+            background-color: rgb(255, 215, 0);
+            width: 200px;
+            height: 75px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .container {
+            min-height: calc(100vh - 140px - 50px);
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            box-sizing: border-box;
+            margin-top: 2px;
+        }
+
+        .welcome {
+            background-color: rgb(15, 147, 196);
+            color: #fff;
+            width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            right: 0;
+            padding: 8px 0px;
+            position: fixed;
+            border-radius: 3px;
+        }
+
+        .sidebar {
+            width: 20%;
+            height: 570px;
+            background: linear-gradient(to bottom, #1e2761, #408ec6);
+            border: 2px solid rgb(174, 174, 174);
+            box-shadow: -7px -7px 10px rgba(0, 0, 0, 0.1), 7px 7px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            font-size: 11px;
+        }
+
+        .menu p {
+            margin-left: 5px;
+        }
+
+        .dashboard,
+        .logout {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            color: black;
+            margin: 5px;
+            padding: 8px;
+            border: black;
+            border-radius: 5px;
+            padding: 10px;
+        }
+
+        .logout p a,
+        .dashboard p a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .dashboard:hover {
+            background-color: gold;
+        }
+
+        .logout:hover {
+            background-color: rgb(219, 80, 80);
+        }
+
+        .content {
+            width: 80%;
+            height: 520px;
+            margin: 0px 20px;
+            padding: 20px 10px 0px 10px;
+            background-color: #fff;
+            box-sizing: border-box;
+            overflow: scroll;
+            scrollbar-width: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .content table {
+            border-collapse: collapse;
+            width: 95%;
+            margin: 30px auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: linear-gradient(to bottom, #3498db, #2980b9);
+        }
+
+        th,
+        td {
+            padding: 6px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            color: white;
+        }
+
+        th {
+            background-color: #34495e;
+            color: #ecf0f1;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        tbody td a {
+            text-decoration: none;
+            color: #000
+        }
+
+        caption {
+            font-size: 50px;
+            padding-bottom: 10px;
+        }
+
+        footer {
+            height: 50px;
+            background-color: rgb(39, 38, 38);
+            color: #fff;
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-top" id="text">
+            <div class="title">
+                <p>STUDENT PERFORMANCE REPORT</p>
+            </div>
+        </div>
+        <div class="logo-year">
+            <div class="logo"><img src="assets/Images/makaut-logo.png" alt="Makaut Logo" height="65px"></div>
+            <div class="year">2022-23</div>
+        </div>
+    </header>
+    <main>
+        <div class="welcome">Welcome</div>
+        <div class="container">
+            <div class="sidebar">
+                <div class="menu">
+                    <div class="dashboard">
+                        <i class="fa-sharp fa-solid fa-house-chimney fa-sm" style="color: #000000;"></i>
+                        <p><a href="http://localhost:5001">DASHBOARD</a></p>
+                    </div>
+                    <div class="logout">
+                        <i class="fa-solid fa-right-from-bracket" style="color: #000000;"></i>
+                        <p><a href="http://127.0.0.1:5500/index.html">LOGOUT</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <h2>Student Performance Report</h2>
+                <table id="studentData" border="1">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>College ID</th>
+                            <th>College Name</th>
+                            <th>Department ID</th>
+                            <th>Department Name</th>
+                            <th>Total Exam Marks</th>
+                            <th>Total Marks Obtained</th>
+                            <th>Percentage</th>
+                            <th>Result</th> <!-- Changed from 'Grade' to 'Result' -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% students.forEach(student=> { %>
+                            <tr>
+                                <td>
+                                    <%= student.Student_Id %>
+                                </td>
+                                <td>
+                                    <%= student.Student_Name %>
+                                </td>
+                                <td>
+                                    <%= student.College_Id %>
+                                </td>
+                                <td>
+                                    <%= student.College_Name %>
+                                </td>
+                                <td>
+                                    <%= student.Department_Id %>
+                                </td>
+                                <td>
+                                    <%= student.Department_Name %>
+                                </td>
+                                <td>
+                                    <%= student.Total_Exam_Marks %>
+                                </td>
+                                <td>
+                                    <%= student.Total_Marks_Obtained %>
+                                </td>
+                                <td>
+                                    <%= student.Percentage %>
+                                </td>
+                                <td>
+                                    <%= student.Result %>
+                                </td> <!-- Changed from 'Grade' to 'Result' -->
+                            </tr>
+                            <% }); %>
+                    </tbody>
+                </table>
+                <button id="submitButton">Submit</button>
+            </div>
+    </main>
+    <footer>
+        <p>Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology. All Rights Reserved.</p>
+    </footer>
+    <script>
+        document.getElementById('submitButton').addEventListener('click', () => {
+            const students = [];
+            document.querySelectorAll('#studentData tbody tr').forEach(row => {
+                const student = {
+                    Student_Id: row.cells[0].textContent,
+                    Student_Name: row.cells[1].textContent,
+                    College_Id: row.cells[2].textContent,
+                    College_Name: row.cells[3].textContent,
+                    Department_Id: row.cells[4].textContent,
+                    Department_Name: row.cells[5].textContent,
+                    Total_Exam_Marks: row.cells[6].textContent,
+                    Total_Marks_Obtained: row.cells[7].textContent,
+                    Percentage: row.cells[8].textContent,
+                    Result: row.cells[9].textContent // Changed from 'Grade' to 'Result'
+                };
+                students.push(student);
+            });
+
+            fetch('/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ students: students })
+            })
+                .then(response => response.text())
+                .then(data => {
+                    console.log(data);
+                    alert(data);
+                })
+                .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+
+</html>

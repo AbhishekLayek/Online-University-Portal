@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marks</title>
+  <link rel="stylesheet" href="assets/feachmarks.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <header>
+    <div class="header-top" id="text">
+      <div class="title">
+        <p>INTERNAL EXAMINATION RESULT</p>
+      </div>
+    </div>
+    <div class="logo-year">
+      <div class="logo"><img src="assets/Images/makaut-logo.png" alt="Makaut Logo" height="65px"></div>
+      <div class="year">2022-23</div>
+    </div>
+  </header>
+  <main>
+    <div class="welcome">Welcome</div>
+    <div class="container">
+      <div class="sidebar">
+        <div class="menu">
+          <div class="dashboard">
+            <i class="fa-sharp fa-solid fa-house-chimney fa-sm" style="color: #000000;"></i>
+            <p><a href="http://localhost:4002">DASHBOARD</a></p>
+          </div>
+          <div class="logout">
+            <i class="fa-solid fa-right-from-bracket" style="color: #000000;"></i>
+            <p><a href="http://127.0.0.1:5500/index.html">LOGOUT</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <h2>INTERNAL EXAMINATION RESULT</h2>
+        <table border="1">
+          <tr>
+            <th>Subject_Id</th>
+            <th>Subject_Name</th>
+            <th>IE1</th>
+            <th>IE2</th>
+          </tr>
+          <% for (let i=0; i < Math.max(resultsIE1.length, resultsIE2.length); i++) { %>
+            <tr>
+              <td>
+                <%= resultsIE1[i] ? resultsIE1[i].Subject_Id : '' %>
+              </td>
+              <td>
+                <%= resultsIE1[i] ? resultsIE1[i].Subject_Name : '' %>
+              </td>
+              <td>
+                <%= resultsIE1[i] ? resultsIE1[i].Marks : '' %>
+              </td>
+              <td>
+                <%= resultsIE2[i] ? resultsIE2[i].Marks : '' %>
+              </td>
+            </tr>
+            <% } %>
+        </table>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology. All Rights Reserved.</p>
+  </footer>
+</body>
+
+</html>

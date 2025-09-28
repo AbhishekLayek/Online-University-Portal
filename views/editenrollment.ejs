@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Enrollment</title>
+</head>
+<body>
+    <h2>Edit Enrollment Details</h2>
+    <form action="/update/<%= enrollment.Enrollment_Id %>" method="post">
+        <label for="studentId">Student ID:</label>
+        <input type="text" id="studentId" name="Student_Id" value="<%= enrollment.Student_Id %>" readonly required>
+        <label for="studentName">Student Name:</label>
+        <input type="text" id="studentName" name="Student_Name" value="<%= enrollment.Student_Name %>" readonly required>
+        <label for="collegeId">College ID:</label>
+        <input type="text" id="collegeId" name="College_Id" value="<%= enrollment.College_Id %>" readonly required>
+        <label for="collegeName">College Name:</label>
+        <input type="text" id="collegeName" name="College_Name" value="<%= enrollment.College_Name %>" readonly required>
+        <label for="departmentId">Department ID:</label>
+        <input type="text" id="departmentId" name="Department_Id" value="<%= enrollment.Department_Id %>" readonly required>
+        <label for="departmentName">Department Name:</label>
+        <input type="text" id="departmentName" name="Department_Name" value="<%= enrollment.Department_Name %>" readonly required>
+        <label for="semester">Semester:</label>
+        <input type="text" id="semester" name="Semester" value="<%= enrollment.Semester %>" readonly required>
+        <label for="subject1">Subject 1:</label>
+        <input type="text" id="subject1" name="Subject1" value="<%= enrollment.Subject1 %>">
+        <label for="subject2">Subject 2:</label>
+        <input type="text" id="subject2" name="Subject2" value="<%= enrollment.Subject2 %>">
+        <label for="subject3">Subject 3:</label>
+        <input type="text" id="subject3" name="Subject3" value="<%= enrollment.Subject3 %>">
+        <label for="subject4">Subject 4:</label>
+        <input type="text" id="subject4" name="Subject4" value="<%= enrollment.Subject4 %>">
+        <label for="subject5">Subject 5:</label>
+        <input type="text" id="subject5" name="Subject5" value="<%= enrollment.Subject5 %>">
+        <label for="subject6">Subject 6:</label>
+        <input type="text" id="subject6" name="Subject6" value="<%= enrollment.Subject6 %>">
+        
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Data</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #dddddd;
+      text-align: left;
+      padding: 8px;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Student Data</h1>
+  <table>
+    <tr>
+      <th>Student ID</th>
+      <th>Name</th>
+      <th>Admission Year</th>
+      <th>Passing Year</th>
+      <th>Session</th>
+      <th>Date of Birth</th>
+      <th>Address</th>
+      <th>State</th>
+      <th>City</th>
+      <th>Pin</th>
+      <th>Contact No</th>
+      <th>Email</th>
+    </tr>
+    <% students.forEach(student => { %>
+      <tr>
+        <td><%= student.Student_Id %></td>
+        <td><%= student.Student_Name %></td>
+        <td><%= student.Admission_Year %></td>
+        <td><%= student.Passing_Year %></td>
+        <td><%= student.Session %></td>
+        <td><%= student.Student_DOB %></td>
+        <td><%= student.Address %></td>
+        <td><%= student.State %></td>
+        <td><%= student.City %></td>
+        <td><%= student.Pin %></td>
+        <td><%= student.Contact_No %></td>
+        <td><%= student.E_Mail %></td>
+      </tr>
+    <% }); %>
+  </table>
+</body>
+</html>

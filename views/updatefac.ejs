@@ -1,0 +1,39 @@
+<!-- views/updatefac.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Faculty Details</title>
+    <!-- Add your stylesheet link if you have one -->
+</head>
+<body>
+    <h1>Update Faculty Details</h1>
+
+    <% if (updateMessage) { %>
+        <p><strong><%= updateMessage %></strong></p>
+    <% } %>
+
+    <% if (facultys.length > 0) { %>
+        <% facultys.forEach((faculty) => { %>
+            <form method="post" action="/updatebasicdetails">
+                <input type="hidden" name="facultyId" value="<%= faculty.Faculty_Id %>">
+
+                <label for="contactNo">Contact Number:</label>
+                <input type="text" id="contactNo" name="contactNo" value="<%= faculty.Contact_No %>" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" value="<%= faculty.E_Mail %>" required>
+
+                <button type="submit">Update Details</button>
+            </form>
+        <% }); %>
+    <% } else { %>
+        <p></p>
+    <% } %>
+
+    <!-- Add your additional HTML content as needed -->
+
+    <!-- Add your script tags or other dependencies if necessary -->
+</body>
+</html>

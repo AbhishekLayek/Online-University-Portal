@@ -1,0 +1,333 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrollment Form</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+
+<body>
+    <h1>Enrollment Form</h1>
+    <form action="/enrollment" method="post">
+        <label for="studentId">Student Id:</label>
+        <input type="text" id="studentId" name="studentId" value="<%= studentId %>" readonly><br><br>
+
+        <label for="studentName">Student Name:</label>
+        <input type="text" id="studentName" name="studentName" value="<%= studentName %>" readonly><br><br>
+
+        <label for="collegeId">College Id:</label>
+        <input type="text" id="collegeId" name="collegeId" value="<%= collegeId %>" readonly><br><br>
+
+        <label for="collegeName">College Name:</label>
+        <input type="text" id="collegeName" name="collegeName" value="<%= collegeName %>" readonly><br><br>
+
+        <label for="departmentId">Department Id:</label>
+        <input type="text" id="departmentId" name="departmentId" value="<%= departmentId %>" readonly><br><br>
+
+        <label for="departmentName">Department Name:</label>
+        <input type="text" id="departmentName" name="departmentName" value="<%= departmentName %>" readonly><br><br>
+
+        <label for="semester">Semester:</label>
+        <input type="text" id="semester" name="semester" value="<%= semester %>" readonly><br><br>
+
+        <% subjects.forEach(function(subjectGroup, index) { %>
+            <% subjectGroup.forEach(function(subject, subIndex) { %>
+                <label for="subject<%= (index * 6) + subIndex + 1 %>">Subject <%= (index * 6) + subIndex + 1 %>:</label>
+                <select id="subject<%= (index * 6) + subIndex + 1 %>" name="subject<%= (index * 6) + subIndex + 1 %>">
+                    <option value="<%= subject.Subject_Id %>"><%= subject.Subject_Name %></option>
+                </select><br><br>
+            <% }); %>
+        <% }); %>
+
+        <label for="confirmCheckbox">I confirm</label>
+        <input type="checkbox" id="confirmCheckbox" name="confirmCheckbox"><br><br>
+
+        <input type="submit" value="Submit" id="submitBtn" disabled>
+    </form>
+
+    <script>
+        document.getElementById('confirmCheckbox').addEventListener('change', function() {
+            document.getElementById('submitBtn').disabled = !this.checked;
+        });
+    </script>
+</body>
+
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrollment Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Public Sans", sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        header {
+            height: 140px;
+            background-color: #fff;
+            color: #fff;
+            position: sticky;
+            top: 0px;
+            z-index: 1;
+            box-shadow: -7px -7px 10px rgba(0, 0, 0, 0.1), 7px 7px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            height: 55px;
+            background: linear-gradient(to right, #408ec6, #1e2761, #7a2048);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0px 60px;
+            font-size: 15px;
+        }
+
+        .logo-year {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 60px;
+        }
+
+        .year {
+            background-color: rgb(255, 215, 0);
+            width: 200px;
+            height: 75px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .container {
+            min-height: calc(100vh - 140px - 50px);
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            box-sizing: border-box;
+            margin-top: 2px;
+        }
+
+        .welcome {
+            background-color: rgb(15, 147, 196);
+            color: #fff;
+            width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            right: 0;
+            padding: 8px 0px;
+            position: fixed;
+            border-radius: 3px;
+        }
+
+        .sidebar {
+            width: 20%;
+            height: 570px;
+            background: linear-gradient(to bottom, #1e2761, #408ec6);
+            border: 2px solid rgb(174, 174, 174);
+            box-shadow: -7px -7px 10px rgba(0, 0, 0, 0.1), 7px 7px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            font-size: 11px;
+        }
+
+        .menu p {
+            margin-left: 5px;
+        }
+
+        .dashboard,
+        .logout {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            color: black;
+            margin: 5px;
+            padding: 8px;
+            border: black;
+            border-radius: 5px;
+            padding: 10px;
+        }
+
+        .logout p a,
+        .dashboard p a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .dashboard:hover {
+            background-color: gold;
+        }
+
+        .logout:hover {
+            background-color: rgb(219, 80, 80);
+        }
+
+        .content {
+            width: 80%;
+            height: 520px;
+            margin: 0px 20px;
+            padding: 20px 10px 0px 10px;
+            background-color: #fff;
+            box-sizing: border-box;
+            overflow: scroll;
+            scrollbar-width: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content form {
+            border: 1px solid black;
+            border-radius: 10px;
+            overflow: scroll;
+            scrollbar-width: none;
+        }
+
+        .content form div {
+            display: flex;
+        }
+
+        .content form h2 {
+            margin: 20px;
+            text-align: center;
+        }
+
+        .content form label,
+        input {
+            margin: 8px 20px;
+            font-size: 18px;
+            height: 28px;
+        }
+
+        .content form button {
+            height: 40px;
+            width: 100px;
+            margin: 20px 140px;
+            font-size: 16px;
+        }
+
+        footer {
+            height: 50px;
+            background-color: rgb(39, 38, 38);
+            color: #fff;
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-top" id="text">
+            <div class="title">
+                <p>ENROLLMENT FORM</p>
+            </div>
+        </div>
+        <div class="logo-year">
+            <div class="logo"><img src="assets/Images/makaut-logo.png" alt="Makaut Logo" height="65px"></div>
+            <div class="year">2022-23</div>
+        </div>
+    </header>
+    <main>
+        <div class="welcome">Welcome</div>
+        <div class="container">
+            <div class="sidebar">
+                <div class="menu">
+                    <div class="dashboard">
+                        <i class="fa-sharp fa-solid fa-house-chimney fa-sm" style="color: #000000;"></i>
+                        <p><a href="http://localhost:4002">DASHBOARD</a></p>
+                    </div>
+                    <div class="logout">
+                        <i class="fa-solid fa-right-from-bracket" style="color: #000000;"></i>
+                        <p><a href="http://127.0.0.1:5500/index.html">LOGOUT</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <h2>ENROLLMENT FORM</h2>
+                <form action="/enrollment" method="post">
+                    <label for="studentId">Student Id:</label>
+                    <input type="text" id="studentId" name="studentId" value="<%= studentId %>" readonly><br><br>
+
+                    <label for="studentName">Student Name:</label>
+                    <input type="text" id="studentName" name="studentName" value="<%= studentName %>" readonly><br><br>
+
+                    <label for="collegeId">College Id:</label>
+                    <input type="text" id="collegeId" name="collegeId" value="<%= collegeId %>" readonly><br><br>
+
+                    <label for="collegeName">College Name:</label>
+                    <input type="text" id="collegeName" name="collegeName" value="<%= collegeName %>" readonly><br><br>
+
+                    <label for="departmentId">Department Id:</label>
+                    <input type="text" id="departmentId" name="departmentId" value="<%= departmentId %>"
+                        readonly><br><br>
+
+                    <label for="departmentName">Department Name:</label>
+                    <input type="text" id="departmentName" name="departmentName" value="<%= departmentName %>"
+                        readonly><br><br>
+
+                    <label for="semester">Semester:</label>
+                    <input type="text" id="semester" name="semester" value="<%= semester %>" readonly><br><br>
+
+                    <% subjects.forEach(function(subjectGroup, index) { %>
+                        <% subjectGroup.forEach(function(subject, subIndex) { %>
+                            <label for="subject<%= (index * 6) + subIndex + 1 %>">Subject <%= (index * 6) + subIndex + 1
+                                    %>:</label>
+                            <select id="subject<%= (index * 6) + subIndex + 1 %>"
+                                name="subject<%= (index * 6) + subIndex + 1 %>">
+                                <option value="<%= subject.Subject_Id %>">
+                                    <%= subject.Subject_Name %>
+                                </option>
+                            </select><br><br>
+                            <% }); %>
+                                <% }); %>
+
+                                    <% if (!submitted) { %>
+                                        <label for="confirmCheckbox">I confirm</label>
+                                        <input type="checkbox" id="confirmCheckbox" name="confirmCheckbox"><br><br>
+
+                                        <input type="submit" value="Submit" id="submitBtn">
+                                        <% } else { %>
+                                            <p>You Have Successfully Enrolled</p>
+                                            <% } %>
+                </form>
+
+                <% if (submitted) { %>
+                    <script>
+                        document.getElementById('confirmCheckbox').style.display = 'none';
+                        document.getElementById('submitBtn').style.display = 'none';
+                    </script>
+                    <% } %>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology. All Rights Reserved.</p>
+    </footer>
+</body>
+
+</html>

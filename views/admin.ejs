@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration Login</title>
+    <link rel="shortcut icon" href="assets/Images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <header>
+        <div class="header-top" id="text">
+            <div class="title">
+                <p>ADMINISTRATION LOGIN<span>(USER ID:<%= adminId %>)</span></p>
+            </div>
+        </div>
+        <div class="logo-year">
+            <div class="logo"><img src="assets/Images/makaut-logo.png" alt="Makaut Logo" height="65px"></div>
+            <div class="year">2022-23</div>
+        </div>
+    </header>
+    <body>
+        <div class="welcome">Welcome <%= adminName %></div>
+        <div class="container">
+            <div class="sidebar">
+                <div class="menu">
+                    <div class="dashboard">
+                        <i class="fa-sharp fa-solid fa-house-chimney fa-sm" style="color: #000000;"></i>
+                        <p><a href="http://localhost:5001">DASHBOARD</a></p>
+                    </div>
+                    <div class="change-password">
+                        <i class="fa-solid fa-key fa-sm" style="color: #000000;"></i>
+                        <p><a href="http://localhost:3025">CHANGE PASSWORD</a></p>
+                    </div>
+                    <div class="logout">
+                        <i class="fa-solid fa-right-from-bracket" style="color: #000000;"></i>
+                        <p><a href="http://127.0.0.1:5500/index.html">LOGOUT</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="options">
+
+                
+                <div class="option">
+                    <a href="http://localhost:3009"><img src="assets/Images/icon.png" alt="Icon" height="75px"></a>
+                    <p>Manage Faculty Data</p>
+                </div>
+                <div class="option">
+                    <a href="http://localhost:3009/create"><img src="assets/Images/icon.png" alt="Icon" height="75px"></a>
+                    <p>Add Faculty</p>
+                </div>
+                <div class="option">
+                    <a href="http://localhost:2875"><img src="assets/Images/icon.png" alt="Icon" height="75px"></a>
+                    <p>Add College</p>
+                </div>
+                <div class="option">
+                    <a href="http://localhost:2012"><img src="assets/Images/icon.png" alt="Icon" height="75px"></a>
+                    <p>Add Department</p>
+                </div>
+                <!-- <div class="option">
+                    <img src="assets/Images/icon.png" alt="Icon" height="75px">
+                    <p>View Student Details</p>
+                </div>
+                <div class="option">
+                    <img src="assets/Images/icon.png" alt="Icon" height="75px">
+                    <p>View Faculty Details</p>
+                </div> -->
+                <div class="option">
+                    <a href="http://localhost:2058"><img src="assets/Images/icon.png" alt="Icon" height="75px"></a>
+                    <p>Add Subjects</p>
+                </div>
+                <div class="option">
+                    <a href="http://localhost:2000"><img src="assets/Images/icon.png" alt="Icon" height="75px"></a>
+                    <p>Release Enrollment From</p>
+                </div>
+                <div class="option">
+                    <a href="http://localhost:2044"><img src="assets/Images/icon.png" alt="Icon" height="75px"></a>
+                    <p>Release Exam From</p>
+                </div>
+                <div class="option">
+                    <a href="http://localhost:2001"><img src="assets/Images/icon.png" alt="Icon" height="75px"></a>
+                    <p>Release Internal Submission Timestamp</p>
+                </div>
+                <div class="option">
+                    <a href="http://localhost:2002"><img src="assets/Images/icon.png" alt="Icon" height="75px"></a>
+                    <p>Set Final Marks Submission Timestamp</p>
+                </div>
+                <div class="option">
+                    <a href="http://localhost:3111"><img src="assets/Images/icon.png" alt="Icon" height="75px"></a>
+                    <p>Release Result</p>
+                </div>
+            </div>
+        </div>
+    </body>
+    <footer>
+        <p>Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

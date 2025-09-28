@@ -1,0 +1,1 @@
+runFile('release_enrollment.js');

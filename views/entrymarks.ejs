@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Table</title>
+  <link rel="stylesheet" href="assets/entrymarks.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <div class="header-top" id="text">
+        <div class="title">
+            <p>STUDENT MARKS DETAILS</p>
+        </div>
+    </div>
+    <div class="logo-year">
+        <div class="logo"><img src="assets/Images/makaut-logo.png" alt="Makaut Logo" height="65px"></div>
+        <div class="year">2022-23</div>
+    </div>
+  </header>
+  <main>
+    <div class="welcome">Welcome</div>
+        <div class="container">
+            <div class="sidebar">
+                <div class="menu">
+                    <div class="dashboard">
+                        <i class="fa-sharp fa-solid fa-house-chimney fa-sm" style="color: #000000;"></i>
+                        <p><a href="http://localhost:4501">DASHBOARD</a></p>
+                    </div>
+                    <div class="logout">
+                        <i class="fa-solid fa-right-from-bracket" style="color: #000000;"></i>
+                        <p><a href="http://localhost:4500">LOGOUT</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+              <% Object.keys(exams).forEach(examId => { %>
+                <table id="table_<%= examId %>" border="1"> <!-- Add a unique identifier to each table -->
+                  <thead>
+                    <caption>
+                      STUDENT MARKS DETAILS - EXAM <%= examId %>
+                    </caption>
+                    <tr>
+                      <th>Student_Id</th>
+                      <th>Subject_Id</th>
+                      <th>Exam_Id</th>
+                      <th>Marks</th>
+                      <th>Action</th>
+                      <!-- Add more columns as needed -->
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% exams[examId].forEach(row => { %>
+                      <tr>
+                        <td><%= row.Student_Id %></td>
+                        <td><%= row.Subject_Id %></td>
+                        <td><%= row.Exam_Id %></td>
+                        <td><%= row.Marks %></td>
+                        <td><i class="fa-solid fa-pen-to-square fa-fade" style="color: #ffffff;"></i><a class="edit" href="/edit/<%= row.Student_Id %>/<%= row.Subject_Id %>/<%= row.Exam_Id %>">Edit</a></td>
+                        <!-- Add more columns as needed -->
+                      </tr>
+                    <% }); %>
+                    <!-- Add more rows as needed -->
+                  </tbody>
+                </table>
+            
+                <div class="download">
+                  <a
+                    class="download"
+                    href="/download/<%= examId %>" 
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Download Table <%= examId %> as PDF</a>
+                </div>
+            
+              <% }); %>
+            </div>
+        </div>
+  </main>
+  <footer>
+    <p>Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

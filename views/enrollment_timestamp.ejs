@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrollment Timestamp</title>
+    <link rel="stylesheet" href="assets/managefaculty.css">
+    <script>
+        // Function to format datetime string to remove timezone information
+        function formatDateTime(dateTimeString) {
+            const dateTime = new Date(dateTimeString);
+            const options = {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            };
+            return dateTime.toLocaleString('en-US', options);
+        }
+    </script>
+</head>
+
+<body>
+    <header>
+        <div class="header-top" id="text">
+            <div class="title">
+                <p>ENROLLMENT TIMESTAMP</p>
+            </div>
+        </div>
+        <div class="logo-year">
+            <div class="logo"><img src="assets/Images/makaut-logo.png" alt="Makaut Logo" height="65px"></div>
+            <div class="year">2022-23</div>
+        </div>
+    </header>
+    <main>
+        <div class="welcome">Welcome</div>
+        <div class="container">
+            <div class="sidebar">
+                <div class="menu">
+                    <div class="dashboard">
+                        <i class="fa-sharp fa-solid fa-house-chimney fa-sm" style="color: #000000;"></i>
+                        <p><a href="http://localhost:5001">DASHBOARD</a></p>
+                    </div>
+                    <div class="logout">
+                        <i class="fa-solid fa-right-from-bracket" style="color: #000000;"></i>
+                        <p><a href="http://localhost:5000">LOGOUT</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Session</th>
+                            <th>Semester</th>
+                            <th>Starting Time</th>
+                            <th>Ending Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% enrollmentData.forEach(entry=> { %>
+                            <tr>
+                                <td>
+                                    <%= entry.Session %>
+                                </td>
+                                <td>
+                                    <%= entry.Semester %>
+                                </td>
+                                <td>
+                                    <script>document.write(formatDateTime('<%= entry.Starting_Time %>'));</script>
+                                </td>
+                                <td>
+                                    <script>document.write(formatDateTime('<%= entry.Ending_Time %>'));</script>
+                                </td>
+                                <td><a href="/edit_enrollment/<%= entry.Session %>/<%= entry.Semester %>">Edit</a></td>
+                            </tr>
+                            <% }); %>
+                    </tbody>
+                </table>
+            </div>
+    </main>
+    <footer>
+        <p>Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology. All Rights Reserved.</p>
+      </footer>
+</body>
+
+</html>

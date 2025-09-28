@@ -1,0 +1,311 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Report</title>
+</head>
+<body>
+    <h1>Student Marks Report</h1>
+
+    <h2>Student Information</h2>
+<div>
+    <p><strong>Student ID:</strong> <%= student.Student_Id %></p>
+    <p><strong>Student Name:</strong> <%= student.Student_Name %></p>
+    <p><strong>College ID:</strong> <%= student.College_Id %></p>
+    <p><strong>College Name:</strong> <%= student.College_Name %></p>
+    <p><strong>Department ID:</strong> <%= student.Department_Id %></p>
+    <p><strong>Department Name:</strong> <%= student.Department_Name %></p>
+    <p><strong>Total Exam Marks:</strong> <%= student.Total_Exam_Marks %></p>
+    <p><strong>Total Marks Obtained:</strong> <%= student.Total_Marks_Obtained %></p>
+    <p><strong>Percentage:</strong> <%= student.Percentage %></p>
+    <p><strong>Result:</strong> <%= student.Result %></p>
+</div>
+
+    <h2>Subject Marks</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Subject ID</th>
+                <th>Subject Name</th>
+                <th>Total Marks</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% marks.forEach(function(mark) { %>
+                <tr>
+                    <td><%= mark.Subject_Id %></td>
+                    <td><%= mark.Subject_Name %></td>
+                    <td><%= mark.Total_Marks %></td>
+                    <td><%= calculateGrade(mark.Total_Marks) %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Public Sans", sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        header {
+            height: 140px;
+            background-color: #fff;
+            color: #fff;
+            position: sticky;
+            top: 0px;
+            z-index: 1;
+            box-shadow: -7px -7px 10px rgba(0, 0, 0, 0.1), 7px 7px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            height: 55px;
+            background: linear-gradient(to right, #408ec6, #1e2761, #7a2048);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0px 60px;
+            font-size: 15px;
+        }
+
+        .logo-year {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 60px;
+        }
+
+        .year {
+            background-color: rgb(255, 215, 0);
+            width: 200px;
+            height: 75px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .container {
+            min-height: calc(100vh - 140px - 50px);
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            box-sizing: border-box;
+            margin-top: 2px;
+        }
+
+        .welcome {
+            background-color: rgb(15, 147, 196);
+            color: #fff;
+            width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            right: 0;
+            padding: 8px 0px;
+            position: fixed;
+            border-radius: 3px;
+        }
+
+        .sidebar {
+            width: 20%;
+            height: 570px;
+            background: linear-gradient(to bottom, #1e2761, #408ec6);
+            border: 2px solid rgb(174, 174, 174);
+            box-shadow: -7px -7px 10px rgba(0, 0, 0, 0.1), 7px 7px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            font-size: 11px;
+        }
+
+        .menu p {
+            margin-left: 5px;
+        }
+
+        .dashboard,
+        .logout {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            color: black;
+            margin: 5px;
+            padding: 8px;
+            border: black;
+            border-radius: 5px;
+            padding: 10px;
+        }
+
+        .logout p a,
+        .dashboard p a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .dashboard:hover {
+            background-color: gold;
+        }
+
+        .logout:hover {
+            background-color: rgb(219, 80, 80);
+        }
+
+        .content {
+            width: 80%;
+            height: 520px;
+            margin: 0px 20px;
+            padding: 20px 10px 0px 10px;
+            background-color: #fff;
+            box-sizing: border-box;
+            overflow: scroll;
+            scrollbar-width: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content div p{
+            margin: 6px;
+        }
+
+        footer {
+            height: 50px;
+            background-color: rgb(39, 38, 38);
+            color: #fff;
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-top" id="text">
+            <div class="title">
+                <p>STUDENT MARKS REPORT</p>
+            </div>
+        </div>
+        <div class="logo-year">
+            <div class="logo"><img src="assets/Images/makaut-logo.png" alt="Makaut Logo" height="65px"></div>
+            <div class="year">2022-23</div>
+        </div>
+    </header>
+    <main>
+        <div class="welcome">Welcome</div>
+        <div class="container">
+            <div class="sidebar">
+                <div class="menu">
+                    <div class="dashboard">
+                        <i class="fa-sharp fa-solid fa-house-chimney fa-sm" style="color: #000000;"></i>
+                        <p><a href="http://localhost:4002">DASHBOARD</a></p>
+                    </div>
+                    <div class="logout">
+                        <i class="fa-solid fa-right-from-bracket" style="color: #000000;"></i>
+                        <p><a href="http://127.0.0.1:5500/index.html">LOGOUT</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <h1>Student Marks Report</h1>
+
+                <h2>Student Information</h2>
+                <div>
+                    <p><strong>Student ID:</strong>
+                        <%= student.Student_Id %>
+                    </p>
+                    <p><strong>Student Name:</strong>
+                        <%= student.Student_Name %>
+                    </p>
+                    <p><strong>College ID:</strong>
+                        <%= student.College_Id %>
+                    </p>
+                    <p><strong>College Name:</strong>
+                        <%= student.College_Name %>
+                    </p>
+                    <p><strong>Department ID:</strong>
+                        <%= student.Department_Id %>
+                    </p>
+                    <p><strong>Department Name:</strong>
+                        <%= student.Department_Name %>
+                    </p>
+                    <p><strong>Total Exam Marks:</strong>
+                        <%= student.Total_Exam_Marks %>
+                    </p>
+                    <p><strong>Total Marks Obtained:</strong>
+                        <%= student.Total_Marks_Obtained %>
+                    </p>
+                    <p><strong>Percentage:</strong>
+                        <%= student.Percentage %>
+                    </p>
+                    <p><strong>Result:</strong>
+                        <%= student.Result %>
+                    </p>
+                </div>
+
+                <h2>Subject Marks</h2>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Subject ID</th>
+                            <th>Subject Name</th>
+                            <th>Total Marks</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% marks.forEach(function(mark) { %>
+                            <tr>
+                                <td>
+                                    <%= mark.Subject_Id %>
+                                </td>
+                                <td>
+                                    <%= mark.Subject_Name %>
+                                </td>
+                                <td>
+                                    <%= mark.Total_Marks %>
+                                </td>
+                                <td>
+                                    <%= calculateGrade(mark.Total_Marks) %>
+                                </td>
+                            </tr>
+                            <% }); %>
+                    </tbody>
+                </table>
+
+                <!-- Button to generate PDF -->
+                <form action="/generate-pdf" method="GET">
+                    <button type="submit">Generate PDF</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology. All Rights Reserved.</p>
+    </footer>
+</body>
+
+</html>

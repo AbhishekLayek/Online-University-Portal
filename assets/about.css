@@ -1,0 +1,226 @@
+*{
+  margin: 0;
+  padding: 0;
+}
+body{
+  font-family: 'Public Sans', sans-serif;
+}
+header{
+ height: 160px;
+ background-color: #fff;
+ color: #fff;
+ position: sticky;
+ top: 0px;
+ z-index: 1;
+}
+.header-top{
+  height: 58px;
+  background: linear-gradient(to right,#01345B,#00ace1c1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 110px;
+  font-size: 15px;
+}
+.primary-nav nav ul{
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+}
+.primary-nav nav ul li{
+  margin-right: 55px;
+}
+.primary-nav nav ul li a{
+  text-decoration: none;
+  color: #fff;
+}
+.primary-nav ul li:hover{
+  text-decoration: underline;
+}
+.secondary-nav{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.secondary-nav ul{
+  list-style-type: none;
+  display: flex;
+}
+.secondary-nav ul li{
+  margin-right: 5px;
+}
+.secondary-nav hr{
+  color: #fff;
+  margin: 0px 5px;
+}
+.incDecFont span{
+  margin: 0px 5px;
+  cursor: pointer;
+}
+.dec{
+  font-size: 12px;
+}
+.font-size{
+  font-size: 14px;
+}
+.inc{
+  font-size: 16px;
+}
+.logo-menu{
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding-top: 15px;
+}
+.menu span a{
+  margin: 0px 15px;
+  text-decoration: none;
+  color: #1667a5;
+  font-weight: bold;
+  font-size: 17px;
+}
+.menu span a:hover{
+  text-decoration: underline;
+}
+.affilations{
+  display: flex;
+}
+.affilations div{
+  margin: 0px 12px;
+}
+.container{
+  min-height: calc(100vh - 160px - 300px);
+  background-color: #f0f0f0;
+}
+.slider{
+  padding: 8px 6px;
+}
+  .about h1{
+    justify-content: center;
+    text-align: center;
+  }
+  .about h1:hover{
+    color: #427cc5;
+  }
+  section{
+    width: 100%;
+    height: 300px;
+  }
+  section .image{
+    width: 30%;
+    height: 100%;
+    float: left;
+    padding: 50px;
+    box-sizing: border-box;
+    background-size: cover;
+  }
+  section .content{
+    width: 70%;
+    height: 100%;
+    float: right;
+    padding: 50px;
+    box-sizing: border-box;
+    position: relative;
+    top: 10%;
+  }
+  section .content h2{
+    font-size: 25px;
+  }
+  .mission{
+    width: 93%;
+    height: 300px;
+    background-color:rgb(255, 243, 226) ;
+    margin: auto;
+  }
+  .mission h2{
+    padding: 40px 35px;
+  }
+  .mission ul{
+    line-height: 26px;
+    column-count: 2;
+    column-gap: 30px;
+    padding: 0 20px;
+  }
+  .visionAndHistory{
+    display: flex;
+    justify-content: space-between;
+    margin: 40px;
+    column-count: 2;
+    column-gap: 30px;
+  }
+  .vision{
+    position: relative;
+    padding: 20px;
+    color: #fff;
+    background: linear-gradient(to right, #427cc5, #5f55bb);
+    box-sizing: border-box;
+    width: 50%;
+    height: 100%;
+    float: left;
+    text-align: center;
+    transition: .5s;
+  }
+  .history{
+    position: relative;
+    padding: 20px;
+    background: linear-gradient(90deg, rgba(34,110,214,1) 30%, rgba(38,176,199,1) 80%);
+    color: #fff;
+    box-sizing: border-box;
+    width: 50%;
+    height: 100%;
+    float: right;
+    text-align: center;
+    transition: .5s;
+  }
+  footer{
+    height: 360px;
+    background-color: #333;
+    color: #fff;
+    font-size: 13px;
+  }
+  .footer-top{
+    padding-top: 40px;
+    display: flex;
+    justify-content: space-around;
+  }
+  .contacts{
+    width: 280px;
+  }
+  .heading{
+    margin: 0px 0px 20px 0px;
+    color: #808080;
+    font-weight: 600;
+  }
+  .contacts div{
+    margin: 20px 0px;
+  }
+  .address p{
+    margin: 10px 0px;
+  }
+  .social-media span{
+    margin-right: 15px;
+  }
+  .links{
+    margin: 15px 0px;
+  }
+  .links a{
+    text-decoration: none;
+    color: #fff;
+  }
+  .links a:hover{
+    color: rgb(51, 143, 223);
+    text-decoration: underline;
+  }
+  .footer-bottom{
+    margin-top: 20px;
+    background-color: rgb(39, 38, 38);
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 20px;
+  }
+  .copyright{
+    margin-left: 540px;
+  }
+  

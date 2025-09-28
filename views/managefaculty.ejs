@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Table</title>
+  <link rel="stylesheet" href="assets/managefaculty.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#facultyTable').DataTable();
+    });
+  </script>
+</head>
+
+<body>
+  <header>
+    <div class="header-top" id="text">
+      <div class="title">
+        <p>MANAGE FACULTY DATA</p>
+      </div>
+    </div>
+    <div class="logo-year">
+      <div class="logo"><img src="assets/Images/makaut-logo.png" alt="Makaut Logo" height="65px"></div>
+      <div class="year">2022-23</div>
+    </div>
+  </header>
+  <div class="welcome">Welcome</div>
+  <div class="container">
+    <div class="sidebar">
+      <div class="menu">
+        <div class="dashboard">
+          <i class="fa-sharp fa-solid fa-house-chimney fa-sm" style="color: #000000;"></i>
+          <p><a href="http://localhost:5001">DASHBOARD</a></p>
+        </div>
+        <div class="logout">
+          <i class="fa-solid fa-right-from-bracket" style="color: #000000;"></i>
+          <p><a href="http://127.0.0.1:5500/index.html">LOGOUT</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="content">
+      <h2>FACULTY DETAILS</h2>
+      <table id="facultyTable" border="1">
+        <thead>
+          <tr>
+
+            <th>Faculty ID</th>
+            <th>Faculty Name</th>
+            <th>Date of Birth</th>
+            <th>Address</th>
+            <th>State</th>
+            <th>City</th>
+            <th>Pin</th>
+            <th>Contact No</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% facultys.forEach(faculty=> { %>
+            <tr>
+
+              <td>
+                <%= faculty.Faculty_Id %>
+              </td>
+              <td>
+                <%= faculty.Faculty_Name %>
+              </td>
+              <td>
+                <%= faculty.Faculty_DOB %>
+              </td>
+              <td>
+                <%= faculty.Address %>
+              </td>
+              <td>
+                <%= faculty.State %>
+              </td>
+              <td>
+                <%= faculty.City %>
+              </td>
+              <td>
+                <%= faculty.Pin %>
+              </td>
+              <td>
+                <%= faculty.Contact_No %>
+              </td>
+              <td>
+                <%= faculty.E_Mail %>
+              </td>
+              <td>
+                <i class="fa-solid fa-pen-to-square fa-fade" style="color: #363535;"></i>
+                <a href="/edit/<%= faculty.Faculty_Id %>">Edit</a>
+                <br><br>
+                <a href="/delete/<%= faculty.Faculty_Id %>">Delete</a>
+              </td>
+            </tr>
+            <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </main>
+  <footer>
+    <p>Copyright &copy; 2023, Maulana Abul Kalam Azad University Of Technology. All Rights Reserved.</p>
+  </footer>
+</body>
+
+</html>
